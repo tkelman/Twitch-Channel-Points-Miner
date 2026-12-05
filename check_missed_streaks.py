@@ -195,6 +195,7 @@ for off in offlines:
                             # earning WATCH_STREAK after about a minute of watch time without
                             # corresponding WATCH points started happening around 9/22/2026
                             # (also started only needing to watch a vod for 1 minute to save a streak...)
+                            # this behavior stopped after 11/06/2026, with the exception of a few hours on 11/12/2026
                             streakonly += 1
                             timestamps = ""
                             for line in streak:
@@ -279,6 +280,7 @@ for on in onlines:
                 # earning WATCH_STREAK after about a minute of watch time without
                 # corresponding WATCH points started happening around 9/22/2026
                 # (also started only needing to watch a vod for 1 minute to save a streak...)
+                # this behavior stopped after 11/06/2026, with the exception of a few hours on 11/12/2026
                 streakonly += 1
                 timestamps = ""
                 for line in streak:
