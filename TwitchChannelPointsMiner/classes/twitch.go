@@ -537,7 +537,9 @@ func currentStreamHasCompletedWatchStreak(createdAt, achievementAt time.Time) bo
 	if createdAt.IsZero() || achievementAt.IsZero() {
 		return false
 	}
-	return achievementAt.After(createdAt)
+	// as of November 2026, very long streams have had their watch streaks reset even when
+	// they should count as warm-started, so try to re-watch them at least once a day
+	return achievementAt.After(createdAt) && time.Now().Sub(achievementAt) < 24 * time.Hour
 }
 
 func extractWatchStreakAchievementAt(resp *gqlRewardListResponse) time.Time {
