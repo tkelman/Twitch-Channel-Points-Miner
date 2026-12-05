@@ -119,6 +119,11 @@ func (c *watchStreakWarmStartCache) resolvedEntryForStreamer(streamer *entities.
 	if entry.CheckedAt.IsZero() || now.Sub(entry.CheckedAt) > watchStreakWarmStartFreshness {
 		return watchStreakWarmStartEntry{}, false
 	}
+	if entry.StreamCreatedAt.IsZero() || now.Sub(entry.StreamCreatedAt) > 24 * time.Hour {
+		// as of November 2026, very long streams have had their watch streaks reset even when
+		// they should count as warm-started, so try to re-watch them at least once a day
+		return watchStreakWarmStartEntry{}, false
+	}
 	if !sameWarmStartStream(entry, streamer) {
 		return watchStreakWarmStartEntry{}, false
 	}
