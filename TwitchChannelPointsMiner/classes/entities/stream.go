@@ -30,6 +30,7 @@ type Stream struct {
 	StreamUpAt         time.Time
 	lastUpdate         time.Time
 	lastMinuteUpdate   time.Time
+	AchievementAt      time.Time
 }
 
 func NewStream() *Stream {
@@ -42,7 +43,7 @@ func NewStream() *Stream {
 	}
 }
 
-func (s *Stream) Update(broadcastID, title string, game map[string]interface{}, tags []map[string]interface{}, viewers int, createdAt time.Time, dropID string) {
+func (s *Stream) Update(broadcastID, title string, game map[string]interface{}, tags []map[string]interface{}, viewers int, createdAt time.Time, dropID string, achievementAt time.Time) {
 	if s.BroadcastID != "" && s.BroadcastID != broadcastID {
 		s.WatchStreakMissing = true
 		s.ResetWatchProgress()
@@ -55,6 +56,9 @@ func (s *Stream) Update(broadcastID, title string, game map[string]interface{}, 
 	s.ViewersCount = viewers
 	if !createdAt.IsZero() {
 		s.CreatedAt = createdAt
+	}
+	if !achievementAt.IsZero() {
+		s.AchievementAt = achievementAt
 	}
 	s.DropsTags = false
 	for _, tag := range tags {
