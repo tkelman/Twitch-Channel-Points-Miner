@@ -24,7 +24,6 @@ type watchStreakWarmStartEntry struct {
 	ChannelID          string    `json:"channel_id,omitempty"`
 	BroadcastID        string    `json:"broadcast_id,omitempty"`
 	StreamCreatedAt    time.Time `json:"stream_created_at,omitempty"`
-	AchievementAt      time.Time `json:"watch_streak_achievement,omitempty"`
 	WatchStreakMissing bool      `json:"watch_streak_missing"`
 	CheckedAt          time.Time `json:"checked_at,omitempty"`
 	IsOnline           bool      `json:"is_online"`
@@ -120,8 +119,7 @@ func (c *watchStreakWarmStartCache) resolvedEntryForStreamer(streamer *entities.
 	if entry.CheckedAt.IsZero() || now.Sub(entry.CheckedAt) > watchStreakWarmStartFreshness {
 		return watchStreakWarmStartEntry{}, false
 	}
-	if entry.StreamCreatedAt.IsZero() || now.Sub(entry.StreamCreatedAt) > 24 * time.Hour ||
-		(!entry.AchievementAt.IsZero() && now.Sub(entry.AchievementAt) > 24 * time.Hour) {
+	if entry.StreamCreatedAt.IsZero() || now.Sub(entry.StreamCreatedAt) > 24 * time.Hour {
 		// as of November 2026, very long streams have had their watch streaks reset even when
 		// they should count as warm-started, so try to re-watch them at least once a day
 		return watchStreakWarmStartEntry{}, false
@@ -161,7 +159,6 @@ func (c *watchStreakWarmStartCache) updateFromStreamer(streamer *entities.Stream
 	if streamer.Stream != nil {
 		entry.BroadcastID = strings.TrimSpace(streamer.Stream.BroadcastID)
 		entry.StreamCreatedAt = streamer.Stream.CreatedAt
-		entry.AchievementAt = streamer.Stream.AchievementAt
 		entry.WatchStreakMissing = streamer.Stream.WatchStreakMissing
 	}
 
