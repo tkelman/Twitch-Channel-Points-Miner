@@ -485,7 +485,6 @@ func (t *Twitch) CheckStreamerOnline(streamer *entities.Streamer) (bool, error) 
 		info.ViewersCount,
 		info.CreatedAt,
 		constants.DropID,
-		info.AchievementAt,
 	)
 	streamer.IsOnline = true
 	streamer.OnlineAt = time.Now()
@@ -520,7 +519,6 @@ type streamInfoResult struct {
 	ViewersCount        int
 	CreatedAt           time.Time
 	WatchStreakComplete bool
-	AchievementAt       time.Time
 }
 
 func parseRFC3339Timestamp(value string) time.Time {
@@ -684,8 +682,8 @@ func (t *Twitch) streamInfo(streamer *entities.Streamer) (*streamInfoResult, err
 		return nil, err
 	}
 	if streamer.Settings.WatchStreak && streamer.ChannelID != "" {
-		result.AchievementAt = t.rewardListAchievementAt(streamer.ChannelID)
-		result.WatchStreakComplete = currentStreamHasCompletedWatchStreak(result.CreatedAt, result.AchievementAt)
+		achievementAt := t.rewardListAchievementAt(streamer.ChannelID)
+		result.WatchStreakComplete = currentStreamHasCompletedWatchStreak(result.CreatedAt, achievementAt)
 	}
 	return result, nil
 }
@@ -712,7 +710,6 @@ func (t *Twitch) UpdateStream(streamer *entities.Streamer) error {
 		info.ViewersCount,
 		info.CreatedAt,
 		constants.DropID,
-		info.AchievementAt,
 	)
 	if info.WatchStreakComplete {
 		streamer.CompletedWatchStreak = true
